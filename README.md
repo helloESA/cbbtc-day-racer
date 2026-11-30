@@ -21,9 +21,9 @@ holding a large static long both bleed to those costs. The bot therefore:
 
 - **Holds a moderate core long position** (500 USDC).
 - **Harvests the swings with a wide reference-price grid**: sell a
-  300 USDC slice when the close rises 0.55% above the last trade price,
-  buy it back 0.55% below, keeping the position between 200 and 950
-  USDC. Each completed oscillation captures about 1.1% on the slice
+  300 USDC slice when the close rises 0.52% above the last trade price,
+  buy it back 0.52% below, keeping the position between 200 and 950
+  USDC. Each completed oscillation captures about 1.04% on the slice
   against roughly 0.2% of round-trip cost.
 - **Runs no fill pacer**: the day-race guardrail asks for only one
   trade, and on a 1,440-bar window the grid fires on its own — extra
@@ -33,9 +33,12 @@ The constants come from a parameter sweep on 30 November 2026: a tighter
 20 bps version of this grid lost 2.09 USDC on the dev window, the wide
 grid made +6.31, and the same structure also won on the 4-hour race's
 dev day (+11.43 with the pacer off, against +6.11 for the tight grid).
-A second sweep that evening moved only the step, 50 to 55 bps — the
-same step that won the 4-hour retune — and lifted the dev grade to
-+7.09; tighter steps, bigger slices and a bigger core all graded worse.
+A second sweep that evening moved only the step: 55 bps lifted the
+dev grade to +7.09 but lost to the original 50 on the 4-hour dev
+window (+10.65 against +11.43), so the final pick is 52 bps — the
+only step that beats the original on both windows: +8.08 on this
+bounty's dev day and +11.70 on the 4-hour dev day. Tighter steps,
+bigger slices and a bigger core all graded worse.
 
 Everything is a deterministic function of the bar stream — no clock, no
 environment, no randomness — so the two grading executions produce byte
