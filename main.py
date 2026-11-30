@@ -41,6 +41,11 @@ LO_Q = 200 * USDC          # never grid-sell below this position value
 HI_Q = 950 * USDC          # never grid-buy above this position value
 MIN_Q = 100 * USDC         # the replay's minimum buy / sell value
 STEP_BPS = 50              # grid step: 0.50 percent from the reference
+# Slippage cap per order, measured from the latest close: a 300 USDC
+# fill moves its own price only about 5 bps against the frozen depth,
+# plus the modelled 2 bps, so 300 bps never binds in normal tape; it
+# exists to refuse a fill only if the open gaps freakishly far from the
+# close the decision was made on.
 MAX_SLIPPAGE_BPS = 300
 
 _state = {
